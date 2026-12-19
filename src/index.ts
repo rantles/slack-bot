@@ -13,9 +13,36 @@ const app = new App({
         if (event.channel === process.env.CHANNEL_ID) {
             await say(`hey hey hey <@${event.user}>!`)
         }
-    })
+    });
+
+    app.message('boop', async ({message, say}) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'  
+        ) {
+            await say (`booped you :kek_smile:`);
+        }
+    });
+
+    app.command('/moew', async ({command, ack, respond}) => {
+        await ack();
+        await respond (`mrowww`);
+    });
+
+    app.message('you suck', async ({message, say}) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'  
+        ) {
+            await say (`that is NOT nice.`);
+        }
+    });
 
     await app.start(process.env.PORT || 3000);
 
-    app.logger.info('Your Slack bot is Running!');
+    app.logger.info('Your Slack bot is running!');
 })();
